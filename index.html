@@ -982,6 +982,17 @@ mark, .busca-hl{ background:#ffe08a; color:#2b323c; border-radius:3px; padding:0
 .g-fe + .macro-divider, .macro-divider:has(+ .g-fe){ }
 .g-inst .prod{ border-left:4px solid var(--blue-600); }
 .g-inst .prod-ic{ background:var(--blue-600); color:#fff; }
+/* Card em destaque dentro do grupo (Painel de Chuvas) */
+.prod.top{ grid-column:1/-1; padding:16px 18px; background:linear-gradient(90deg, var(--blue-100), var(--surface) 75%); border:1px solid var(--blue-600); border-left:5px solid var(--blue-600); box-shadow:var(--shadow-hover); }
+.prod.top .prod-ic{ flex-basis:44px; height:44px; background:var(--blue-600); color:#fff; }
+.prod.top .prod-ic svg{ width:23px; height:23px; }
+.prod.top .prod-tx strong{ font-size:16.5px; }
+.prod.top .prod-tx span{ font-size:13.5px; }
+.prod.top .prod-go svg{ stroke:var(--blue-600); width:18px; height:18px; }
+/* Selo discreto: IV Encontro com a Ciência */
+.selo-ec{ display:flex; width:max-content; max-width:100%; align-items:center; gap:5px; margin-top:6px; padding:2px 9px 2px 7px; border-radius:999px; font-style:normal; font-size:11px; font-weight:600; letter-spacing:.1px; color:var(--orange-600); background:var(--orange-100); border:1px solid rgba(217,83,10,.25); }
+.selo-ec svg{ width:13px; height:13px; stroke:currentColor; fill:none; flex:0 0 13px; }
+:root[data-theme="dark"] .selo-ec{ background:rgba(255,154,90,.14); border-color:rgba(255,154,90,.35); color:#ffb37f; }
 
 .prod-intro{ margin-top:8px; }
 </style>
@@ -1069,58 +1080,52 @@ const SCREENS = {};
 
 /* ===================== Outros produtos (lista em LISTA_DE_PRODUTOS_sites_paineis_e_dashboards.xlsx) ===================== */
 const GH = "https://marceloabelheira-cmd.github.io/";
+const SELO_EC = "Publicado no IV Encontro com a Ciência";
 const PRODUTOS = [
   {g:"Canais oficiais da SEDEC-RJ", icon:"home", cls:"inst", itens:[
-    ["Site da SEDEC-RJ","Secretaria de Estado de Defesa Civil do Rio de Janeiro", "https://www.defesacivil.rj.gov.br/", false, "home"],
-    ["Instagram da SEDEC-RJ","@defesacivil_rj", "https://www.instagram.com/defesacivil_rj/", false, "radio"]]},
-  {g:"Painel Integrado", cls:"fe", wide:true, logo:"logoFE", itens:[
-    ["Painel Integrado — Força Especializada da SEDEC-RJ","Visão integrada de monitoramento e ocorrências (SISGEO) da FE-SEDEC", "https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo"]]},
-  {g:"Incêndios Florestais", icon:"fire", itens:[
-    ["Incêndios Florestais — 2025 e 2026","Quantitativo por dia e eventos significativos (Matriz ICR)", GH+"IF2025/#2026"]]},
-  {g:"Chuvas", icon:"storm", itens:[
-    ["Chuvas — nov/25 a abr/26","Municípios com impactos significativos (Matriz ICR)", GH+"ESCALAv4/"],
-    ["Chuvas — nov/25 a abr/26","Municípios com Situação de Emergência e/ou Ajuda Humanitária", GH+"PAINEL_SEeAJUDAHUMANITARIA_chuvas2025.2026/"],
-    ["Chuvas — nov/25 a abr/26","Matriz AxR — Atividades × Responsabilidades", GH+"matrizAxR_chuvasRJ/"],
-    ["Painel de Chuvas","Municípios com impactos significativos (Matriz ICR) a partir de outubro de 2026", GH+"PAINEL_CHUVAS_RJ_visaogeral/"]]},
+    {t:"Site da SEDEC-RJ", d:"Secretaria de Estado de Defesa Civil do Rio de Janeiro", u:"https://www.defesacivil.rj.gov.br/", ic:"home"},
+    {t:"Instagram da SEDEC-RJ", d:"@defesacivil_rj", u:"https://www.instagram.com/defesacivil_rj/", ic:"radio"}]},
   {g:"Prevenção e preparação", icon:"shield", cls:"destaque", wide:true, itens:[
-    ["Ações Preventivas — Histórico","Incêndios Florestais GIGR 2025 e Chuvas", GH+"SEDEC_acoesdeprevencao.preparacao_GRAC.e.outros/"]]},
+    {t:"Ações Preventivas — Histórico", d:"Incêndios Florestais GIGR 2025 e Chuvas", u:GH+"SEDEC_acoesdeprevencao.preparacao_GRAC.e.outros/"}]},
+  {g:"Painel Integrado", cls:"fe", wide:true, logo:"logoFE", itens:[
+    {t:"Painel Integrado — Força Especializada da SEDEC-RJ", d:"Visão integrada de monitoramento e ocorrências (SISGEO) da FE-SEDEC", u:"https://analistadegeoinformacao.github.io/painel-fe-sedec-rj/#amb=sisgeo"}]},
+  {g:"Incêndios Florestais", icon:"fire", wide:true, itens:[
+    {t:"Incêndios Florestais — 2025 e 2026", d:"Quantitativo por dia e eventos significativos (Matriz ICR)", u:GH+"IF2025/#2026", selo:true}]},
+  {g:"Chuvas", icon:"storm", itens:[
+    {t:"Painel de Chuvas", d:"Municípios com impactos significativos (metodologia da Matriz ICR)", u:GH+"PAINEL_CHUVAS_RJ_visaogeral/", top:true},
+    {t:"Municípios com Situação de Emergência, Emergência Humanitária e Atuação do GRAC", d:"Chuvas Intensas — nov/25 a abr/26", u:GH+"PAINEL_SEeAJUDAHUMANITARIA_chuvas2025.2026/"},
+    {t:"Chuvas Intensas — nov/25 a abr/26", d:"Municípios com impactos significativos (Matriz ICR)", u:GH+"ESCALAv4/", selo:true}]},
   {g:"Comitê Estadual El Niño", icon:"sun", itens:[
-    ["Portal El Niño (versão Comitê)","", GH+"COMITE_ELNINO_PORTAL/"],
-    ["Portal El Niño (versão pública)","", GH+"COMITE_ELNINO_PORTAL_versaopublica/"],
-    ["Comitê El Niño — Reuniões Plenárias","Relatórios consolidados", GH+"COMITE_ELNINO_ReunioesPlenarias/"],
-    ["El Niño 2015/2016 e 2023/2024","Impactos no Estado do Rio de Janeiro", GH+"comparativoELNINO_outroseventos/"],
-    ["El Niño 2026–2027 — Boletins INMET","Recorte Sudeste e Rio de Janeiro", GH+"ELNINO_relatorio_INMET/"]]},
+    {t:"Portal El Niño", d:"", u:GH+"COMITE_ELNINO_PORTAL/"},
+    {t:"Comitê El Niño — Reuniões Plenárias", d:"Relatórios consolidados", u:GH+"COMITE_ELNINO_ReunioesPlenarias/"}]},
   {g:"Planos de Contingência", icon:"book", itens:[
-    ["PLANCON Animais (2026)","Plano prático", GH+"PLANCON_animais_PlanoPratico/"],
-    ["PLANCON SEIF — Secas, Estiagens e Incêndios Florestais (2026)","Plano prático", GH+"PLANCON_IF_2026/"],
-    ["PLANCON Chuvas Intensas — 2025/2026","Plano de contingência", GH+"PLANCON_CHUVAS_2025.2026/"],
-    ["PLANCON Chuvas Intensas — 2026/2027","Plano de contingência", GH+"PLANCON_CHUVAS_2026.2027/"]]},
+    {t:"PLANCON Animais (2026)", d:"Plano prático", u:GH+"PLANCON_animais_PlanoPratico/"},
+    {t:"PLANCON SEIF — Secas, Estiagens e Incêndios Florestais (2026)", d:"Plano prático", u:GH+"PLANCON_IF_2026/"},
+    {t:"PLANCON Chuvas Intensas — 2026/2027", d:"Plano de contingência", u:GH+"PLANCON_CHUVAS_2026.2027/"}]},
   {g:"Sistemas da Defesa Civil RJ", icon:"clipboard", itens:[
-    ["Painel de Transparência — Defesa Civil RJ","Acesso público", "https://app.defesacivil.rj.gov.br/sid/#/publico"],
-    ["SIGDEC","Acesso restrito à SEDEC-RJ", "https://sigdec.defesacivil.rj.gov.br/"],
-    ["PRODEC","Acesso restrito às COMDECs", "https://prodec.defesacivil.rj.gov.br/"]]},
-  {g:"Desastres Tecnológicos", icon:"hazard", cls:"tec", wide:true, itens:[
-    ["Desastres Tecnológicos — município do Rio de Janeiro","2011 a 2025 · eventos significativos (Matriz ICR)", GH+"MATRIZICR_desastrestecnologicosRio_dashboard/"]]},
+    {t:"Painel de Transparência — Defesa Civil RJ", d:"Acesso público", u:"https://app.defesacivil.rj.gov.br/sid/#/publico"},
+    {t:"SIGDEC", d:"Acesso restrito à SEDEC-RJ", u:"https://sigdec.defesacivil.rj.gov.br/"},
+    {t:"PRODEC", d:"Acesso restrito às COMDECs", u:"https://prodec.defesacivil.rj.gov.br/"}]},
   {g:"Desastre Meteorológico e/ou Climatológico", icon:"sun", cls:"clima", wide:true, itens:[
-    ["Excesso de Calor — Guia de Enfrentamento para Municípios","Orientações para mitigação de impactos no Estado do Rio de Janeiro", GH+"EXCESSODECALOR_guia_mitigacaodeimpactos_RJ/"],
-    ["Painel de Excesso de Calor (em estudo)","Municípios com impactos significativos (Matriz ICR)", GH+"PAINEL_EXCESSODECALOR_MatrizICR/"]]}
+    {t:"Excesso de Calor — Guia de Enfrentamento para Municípios", d:"Orientações para mitigação de impactos no Estado do Rio de Janeiro", u:GH+"EXCESSODECALOR_guia_mitigacaodeimpactos_RJ/"},
+    {t:"Painel de Excesso de Calor (em estudo)", d:"Municípios com impactos significativos (Matriz ICR)", u:GH+"PAINEL_EXCESSODECALOR_MatrizICR/"}]},
+  {g:"Desastres Tecnológicos", icon:"hazard", cls:"tec", wide:true, itens:[
+    {t:"Desastres Tecnológicos — município do Rio de Janeiro", d:"2011 a 2025 · exemplo de uso da Matriz ICR para Desastres Tecnológicos", u:GH+"MATRIZICR_desastrestecnologicosRio_dashboard/"}]}
 ];
-SCREENS.produtos = { crumb:"Outros produtos", render: () => `
-  <div class="section-title">Outros produtos</div>
+SCREENS.produtos = { crumb:"Produtos SEDEC-RJ", render: () => `
+  <div class="section-title">Produtos SEDEC-RJ</div>
   <p class="section-desc">Sites, painéis e dashboards desenvolvidos para a gestão de riscos e desastres no Estado do Rio de Janeiro. Os links abrem em nova aba.</p>
   ${PRODUTOS.map(gr=>`
     <div class="macro-divider">${gr.g}</div>
-    <div class="prod-grid ${gr.wide?'wide':''} ${gr.cls?'g-'+gr.cls:''}">${gr.itens.map(([t,d,u,atual,ic])=>`
-      <a class="prod ${atual?'atual':''}" href="${u}" target="_blank" rel="noopener">
-        ${gr.logo?`<img class="prod-logo" src="${FIGS[gr.logo]}" alt="Força Especializada SEDEC-RJ">`:`<span class="prod-ic">${icon(ic||gr.icon)}</span>`}
-        <span class="prod-tx"><strong>${t}</strong>${d?`<span>${d}</span>`:''}</span>
-        <span class="prod-go">${atual?'<em>você está aqui</em>':icon('external')}</span>
+    <div class="prod-grid ${gr.wide?'wide':''} ${gr.cls?'g-'+gr.cls:''}">${gr.itens.map(o=>`
+      <a class="prod ${o.top?'top':''}" href="${o.u}" target="_blank" rel="noopener"${o.selo?` title="${SELO_EC}"`:''}>
+        ${gr.logo?`<img class="prod-logo" src="${FIGS[gr.logo]}" alt="Força Especializada SEDEC-RJ">`:`<span class="prod-ic">${icon(o.ic||gr.icon)}</span>`}
+        <span class="prod-tx"><strong>${o.t}</strong>${o.d?`<span>${o.d}</span>`:''}${o.selo?`<em class="selo-ec">${icon('cap')}${SELO_EC}</em>`:''}</span>
+        <span class="prod-go">${icon('external')}</span>
       </a>`).join('')}</div>`).join('')}
 `};
 
-PRODUTOS.forEach(g => g.itens.forEach(it => { if (it[3]) { it[1] = 'Plano prático'; it[3] = false; } }));
-document.getElementById('main').innerHTML = '<div class="screen active">' + SCREENS.produtos.render()
-  .replace('<div class="section-title">Outros produtos</div>','<div class="section-title">Produtos SEDEC-RJ</div>') + '</div>';
+document.getElementById('main').innerHTML = '<div class="screen active">' + SCREENS.produtos.render() + '</div>';
 </script>
 </body>
 </html>
